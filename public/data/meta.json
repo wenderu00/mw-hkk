@@ -1,0 +1,67 @@
+{
+  "v": 1,
+  "builtAt": "2026-12-24",
+  "jmdict": "3.6.2 / 2026-12-21",
+  "levels": {
+    "n5": {
+      "words": 687,
+      "items": 675,
+      "sentences": 2103
+    },
+    "n4": {
+      "words": 645,
+      "items": 644,
+      "sentences": 2370
+    },
+    "n3": {
+      "words": 1698,
+      "items": 1672,
+      "sentences": 4524
+    },
+    "n2": {
+      "words": 1773,
+      "items": 1653,
+      "sentences": 4247
+    },
+    "n1": {
+      "words": 3110,
+      "items": 2621,
+      "sentences": 6377
+    }
+  },
+  "typable": {
+    "n5": 2099,
+    "n4": 2364,
+    "n3": 4509,
+    "n2": 4190,
+    "n1": 6282
+  },
+  "words": 12673,
+  "sources": [
+    {
+      "name": "Tatoeba",
+      "url": "https://tatoeba.org",
+      "license": "CC-BY 2.0 FR"
+    },
+    {
+      "name": "JMdict (EDRDG)",
+      "url": "https://www.edrdg.org/jmdict/j_jmdict.html",
+      "license": "CC-BY-SA 4.0"
+    },
+    {
+      "name": "jmdict-simplified",
+      "url": "https://github.com/scriptin/jmdict-simplified",
+      "license": "CC-BY-SA 4.0"
+    },
+    {
+      "name": "Listas JLPT de Jonathan Waller",
+      "url": "http://www.tanos.co.uk/jlpt/",
+      "license": "CC-BY"
+    },
+    {
+      "name": "yomitan-jlpt-vocab",
+      "url": "https://github.com/stephenmk/yomitan-jlpt-vocab",
+      "license": "CC-BY-SA 4.0"
+    }
+  ]
+}

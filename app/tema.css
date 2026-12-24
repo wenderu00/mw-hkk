@@ -1,0 +1,27 @@
+/*
+ * Personalização do @mw/ui neste projeto.
+ *
+ * Todo `npx shadcn add @marcio/...` reescreve os tokens no globals.css, então
+ * as mudanças ficam aqui. O layout importa este arquivo depois do globals.css.
+ */
+
+:root {
+  --font-jp: var(--font-noto-jp), "Hiragino Sans", "Yu Gothic UI", "Noto Sans CJK JP", sans-serif;
+}
+
+/* Todo texto japonês leva lang="ja": muda a fonte e a voz do leitor de tela. */
+:lang(ja) {
+  font-family: var(--font-jp);
+  letter-spacing: normal;
+}
+
+:lang(ja) ruby {
+  ruby-align: center;
+}
+
+:lang(ja) rt {
+  font-size: 0.48em;
+  font-weight: 400;
+  color: var(--color-ink-muted);
+  user-select: none;
+}
