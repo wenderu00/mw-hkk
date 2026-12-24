@@ -27,10 +27,10 @@ function subscribeDay(onChange: () => void) {
 export const useDay = () => useSyncExternalStore(subscribeDay, () => dayKey(), () => "");
 
 /**
- * Treino pedido pelo endereço, como /estudar?iniciar=revisao. O Next mantém a página montada entre uma visita
- * e outra, então o pedido vale a cada chegada. Ele sai do endereço para não valer de novo ao recarregar.
+ * Treino pedido pelo endereço, como /estudar?iniciar=revisao. O pedido também pode chegar
+ * com a página já aberta, então vale a cada mudança. Ele sai do endereço para não valer de novo ao recarregar.
  *
- * Na chegada, o que a tela tem do banco ainda é da visita anterior: quem atende lê os dados de novo.
+ * Na chegada, a tela ainda pode não ter lido o banco: quem atende lê os dados de novo.
  */
 export function useRequest(name: string, onRequest: (value: string) => void) {
   const value = useSearchParams().get(name);

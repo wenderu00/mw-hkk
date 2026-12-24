@@ -11,6 +11,10 @@ npm run dev
 
 Abra http://localhost:3000.
 
+## Publicar
+
+Cada push na `main` testa o app e atualiza https://hkk.marciowendell.com.br (`.github/workflows/docker.yml`). O build gera um site estático em `out/`, servido por nginx. O serviço e a rota ficam no repositório `wenderu00/vps`.
+
 ## O que tem
 
 - **Frases:** falta uma palavra, e você escolhe ou digita. Cada palavra volta no dia certo para não esquecer (algoritmo FSRS), de preferência em outra frase.

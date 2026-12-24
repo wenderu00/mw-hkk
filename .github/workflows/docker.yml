@@ -1,0 +1,43 @@
+name: Docker image
+
+# Testa e, se passar, publica a imagem para a VPS em https://hkk.marciowendell.com.br/, sem basePath
+# (rotas no repo wenderu00/vps). Workflow em wenderu00/workflows; secrets: VPS_HOST, VPS_USER, VPS_SSH_KEY.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  # Valida o nginx.conf na mesma imagem que serve o site: um erro aqui derrubaria o container na VPS.
+  nginx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm -v "$PWD/docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro" nginx:stable-alpine-slim nginx -t
+
+  vps:
+    needs: [testes, nginx]
+    if: github.event_name != 'pull_request'
+    uses: wenderu00/workflows/.github/workflows/docker-vps.yml@v1.3
+    permissions:
+      contents: read
+      packages: write
+    with:
+      servico: hkk
+      base-path: ""
+    secrets: inherit
