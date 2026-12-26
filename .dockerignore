@@ -5,3 +5,4 @@ out
 .env*
 coverage
 data
+public/audio

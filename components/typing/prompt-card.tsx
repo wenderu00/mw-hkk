@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { AudioButton } from "@/components/app/audio-button";
 import { Ruby, SentenceText } from "@/components/app/jp-text";
 import type { TypingPrompt } from "@/lib/typing/lessons";
 import { guideFor, type TypingState } from "@/lib/typing/romaji";
@@ -21,6 +22,13 @@ export function PromptText({ prompt, furigana }: { prompt: TypingPrompt; furigan
     );
   }
   return <SentenceText tokens={prompt.tokens} furigana={furigana} className="text-center text-display-sm" />;
+}
+
+/** Ouvir o texto da vez, no canto do cartão. Fica acima do campo invisível, que cobre o cartão. */
+export function PromptAudio({ prompt }: { prompt: TypingPrompt }) {
+  const className = "absolute top-3 right-3 z-base";
+  if (prompt.word) return <AudioButton kind="palavras" id={prompt.word.i} className={className} />;
+  return <AudioButton kind="frases" id={prompt.sentence} className={className} />;
 }
 
 /** Leitura em kana, com o que já foi digitado, a sílaba da vez e o que falta. */

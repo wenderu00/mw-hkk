@@ -2,6 +2,7 @@
 
 import { ArrowRight, CircleCheck, CircleX, Lightbulb, X } from "lucide-react";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { AudioButton } from "@/components/app/audio-button";
 import { Countdown } from "@/components/app/countdown";
 import { KanaInput } from "@/components/app/kana-input";
 import { Ruby, SentenceText } from "@/components/app/jp-text";
@@ -148,7 +149,7 @@ export function ClozeSession({ cards, corpus, settings, answerMode, seconds, sou
       </div>
 
       <div className="flex flex-col gap-6 rounded-card border border-line bg-surface p-5 md:p-8">
-        <div className="flex min-h-7 flex-wrap items-center gap-2">
+        <div className="flex min-h-9 flex-wrap items-center gap-2">
           {card.isNew && !card.repeat && <Badge tone="info">palavra nova</Badge>}
           {card.repeat && <Badge tone="warning">de novo</Badge>}
           {card.word.l > 0 && !card.ask && (
@@ -160,6 +161,13 @@ export function ClozeSession({ cards, corpus, settings, answerMode, seconds, sou
             </Badge>
           )}
           {run.combo >= 3 && <Badge tone="accent">{run.combo} seguidas</Badge>}
+          {/* Antes da resposta, a voz diria a palavra que falta. */}
+          {answer &&
+            (card.sentence.id === undefined ? (
+              <AudioButton kind="palavras" id={card.word.i} className="ms-auto" />
+            ) : (
+              <AudioButton kind="frases" id={card.sentence.id} className="ms-auto" />
+            ))}
         </div>
 
         <form

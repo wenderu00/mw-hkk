@@ -42,3 +42,6 @@ next-env.d.ts
 
 # fontes brutas do corpus (npm run data baixa de novo)
 /data/raw/
+
+# narração (scripts/publish-audio.sh envia para a VPS)
+/public/audio

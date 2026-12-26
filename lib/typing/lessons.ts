@@ -16,6 +16,8 @@ export type TypingPrompt = {
   /** Significado da palavra ou tradução da frase. */
   meaning?: string;
   word?: Word;
+  /** ID da frase, para a narração. */
+  sentence?: number;
   /** Etapa kana→kanji: candidatos na ordem da lista, com a resposta entre eles. */
   candidates?: string[];
 };
@@ -183,6 +185,7 @@ export function sentencePrompt(sentence: Pick<Sentence, "id" | "pt" | "t">): Typ
     kana: kanaOf(sentence.t),
     tokens: sentence.t,
     meaning: sentence.pt,
+    sentence: sentence.id,
   };
 }
 

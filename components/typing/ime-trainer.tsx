@@ -3,7 +3,7 @@
 import { ArrowRight, X } from "lucide-react";
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { Countdown } from "@/components/app/countdown";
-import { PromptFrame, PromptMeaning, PromptText } from "@/components/typing/prompt-card";
+import { PromptAudio, PromptFrame, PromptMeaning, PromptText } from "@/components/typing/prompt-card";
 import type { TrainerHandle } from "@/components/typing/typing-trainer";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
@@ -99,6 +99,7 @@ export function ImeTrainer({ ref, prompts, settings, seconds, onFinish, onLeave 
       </div>
 
       <PromptFrame>
+        {settings.guide !== "nenhuma" && <PromptAudio prompt={prompt} />}
         <PromptText prompt={prompt} furigana={settings.guide !== "nenhuma"} />
         <PromptMeaning prompt={prompt} />
         <form

@@ -4,7 +4,7 @@ import { Eye, X } from "lucide-react";
 import { useEffect, useEffectEvent, useImperativeHandle, useReducer, useRef, useState, type KeyboardEvent, type Ref } from "react";
 import { Countdown } from "@/components/app/countdown";
 import { KeyboardMap } from "@/components/typing/keyboard-map";
-import { KanaLine, PromptFrame, PromptMeaning, PromptText, RomajiGuide } from "@/components/typing/prompt-card";
+import { KanaLine, PromptAudio, PromptFrame, PromptMeaning, PromptText, RomajiGuide } from "@/components/typing/prompt-card";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
@@ -164,6 +164,8 @@ export function TypingTrainer({ ref, prompts, settings, seconds, onFinish, onLea
           onKeyDown={onKeyDown}
         />
 
+        {/* Com a leitura escondida, a voz a entregaria. */}
+        {!covered && <PromptAudio prompt={prompt} />}
         {/* Na escolha do kanji, a escrita na tela seria a resposta. */}
         {!plain && phase !== "kanji" && <PromptText prompt={prompt} furigana={false} />}
         <PromptMeaning prompt={prompt} />

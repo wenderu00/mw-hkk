@@ -1,6 +1,7 @@
 "use client";
 
 import { useLiveQuery } from "dexie-react-hooks";
+import { AudioButton } from "@/components/app/audio-button";
 import { Ruby, SentenceText } from "@/components/app/jp-text";
 import { useReturnFocus } from "@/components/app/use-return-focus";
 import { warnUnsaved } from "@/components/app/warn-unsaved";
@@ -58,11 +59,14 @@ function WordEntry({ wordId, corpus }: { wordId: number; corpus: Corpus }) {
   return (
     <>
       <DialogHeader>
-        <DialogTitle asChild>
-          <h2 lang="ja" className="text-display-md">
-            <Ruby text={form} reading={word.r} show={form !== word.r} />
-          </h2>
-        </DialogTitle>
+        <div className="flex items-center gap-2">
+          <DialogTitle asChild>
+            <h2 lang="ja" className="text-display-md">
+              <Ruby text={form} reading={word.r} show={form !== word.r} />
+            </h2>
+          </DialogTitle>
+          <AudioButton kind="palavras" id={word.i} />
+        </div>
         <DialogDescription>{word.g}</DialogDescription>
       </DialogHeader>
       <div className="flex flex-wrap gap-2">
@@ -83,9 +87,12 @@ function WordEntry({ wordId, corpus }: { wordId: number; corpus: Corpus }) {
       {examples.length > 0 && (
         <ul className="flex flex-col gap-4 border-t border-line pt-5">
           {examples.map(({ sentence }) => (
-            <li key={sentence.id}>
-              <SentenceText tokens={sentence.t} furigana className="text-lead" />
-              <p className="text-sm text-ink-soft">{sentence.pt}</p>
+            <li key={sentence.id} className="flex items-start justify-between gap-2">
+              <div>
+                <SentenceText tokens={sentence.t} furigana className="text-lead" />
+                <p className="text-sm text-ink-soft">{sentence.pt}</p>
+              </div>
+              <AudioButton kind="frases" id={sentence.id} />
             </li>
           ))}
         </ul>

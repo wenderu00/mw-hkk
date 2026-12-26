@@ -41,6 +41,19 @@ No fim de um treino, o app pede ao navegador para não descartar os dados quando
 | `npm run lint` | ESLint com as regras do MWDS no modo estrito |
 | `npm run data` | baixa as fontes e gera as frases de novo |
 
+## Narração
+
+As frases e palavras do N5 são narradas por uma voz do ElevenLabs (Haruno, modelo `eleven_v4`). Os áudios são gerados uma vez e servidos como arquivos comuns: o app não fala com o ElevenLabs. O que não tem áudio fica sem o botão de ouvir.
+
+```bash
+node --env-file=.env.local scripts/build-audio.mjs 5     # gera o que falta do nível, com ELEVENLABS_API_KEY
+AUDIO_DESTINO=usuario@servidor:vps/audio/hkk/ bash scripts/publish-audio.sh
+```
+
+O primeiro comando gasta créditos (o N5 usa uns 12 mil) e não refaz o que já existe. Os originais ficam em `~/audios-hkk`, **fora do git**: guarde um backup. O segundo cria a versão leve, atualiza `public/data/audio.json` e envia tudo para a pasta da VPS. Depois, faça o commit do `audio.json`.
+
+Para refazer um áudio com a leitura errada, apague o original e rode os dois de novo. No servidor de desenvolvimento, copie `~/audios-hkk/leves` para `public/audio` (fora do git) para ouvir.
+
 ## Dados
 
 `npm run data` baixa as fontes para `data/raw/` (uns 240 MB, fora do git) e gera `public/data/` (uns 8 MB, que o app carrega por nível). O dicionário fica fixo na versão de `JMDICT_TAG`, em `scripts/fetch-data.sh`. O que já foi baixado não é baixado de novo: para pegar as frases mais novas do Tatoeba, apague `data/raw/` antes.
