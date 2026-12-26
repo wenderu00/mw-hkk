@@ -204,6 +204,33 @@ export function guideFor(state: TypingState): GuideUnit[] {
   return units;
 }
 
+export type Spellings = {
+  text: string;
+  keys: string[];
+  /** A primeira metade já entrou sozinha, como o に de にょ: estas teclas completam sem apagar. */
+  finish?: string[];
+};
+
+/** A sílaba da vez e todas as formas de digitá-la, para explicar por que a tecla `wrong` não coube. */
+export function spellingsAt({ chars, hira, index, buffer }: TypingState, wrong: string): Spellings {
+  const options = optionsAt(hira, index);
+  const before = hira[index - 1];
+  if (before && !buffer) {
+    // "niyo" em にょ: o erro foi digitar as duas metades separadas.
+    const whole = /[ぁぃぅぇぉゃゅょ]/.test(hira[index] ?? "") ? TABLE[before + hira[index]] : undefined;
+    if (whole) return { text: chars.slice(index - 1, index + 1).join(""), keys: whole, finish: options.map((option) => option.keys) };
+    // "konnyaku" em こんにゃく: os dois "n" fecharam o ん, e faltou o da sílaba seguinte.
+    const [next] = options;
+    if (before === "ん" && next?.keys.startsWith("n") && /[aiueoy]/.test(wrong)) {
+      return { text: chars.slice(index - 1, index + next.size).join(""), keys: [`nn${next.keys}`] };
+    }
+  }
+  const size = options[0]?.size ?? 1;
+  // O "n" sozinho só fecha o ん quando é a sugestão: antes de vogal, y ou n, foi ele que causou o erro.
+  const valid = options.filter((option) => option.size === size && (!option.soft || option === options[0]));
+  return { text: chars.slice(index, index + size).join(""), keys: valid.map((option) => option.keys) };
+}
+
 /** Próxima tecla sugerida, ou undefined quando terminou. */
 export function nextKey(state: TypingState): string | undefined {
   const remaining = guideFor(state)

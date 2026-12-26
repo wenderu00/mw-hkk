@@ -3,7 +3,7 @@ import type { TypingRound } from "@/lib/db";
 import { normalizeAnswer } from "@/lib/kana";
 import type { KanaTally } from "@/lib/stats";
 import { kanaOf, writtenOf, type TypingPrompt } from "@/lib/typing/lessons";
-import { createTyping, guideFor, plainKey, press, syllablesOf, targetOf, type TypingState } from "@/lib/typing/romaji";
+import { createTyping, guideFor, plainKey, press, spellingsAt, syllablesOf, targetOf, type Spellings, type TypingState } from "@/lib/typing/romaji";
 
 /**
  * Andamento de uma rodada de digitação. O redutor é puro: o relógio chega em `at`, em milissegundos,
@@ -40,6 +40,8 @@ export type Round = RoundOptions & {
   previous?: Round;
   /** Tecla errada mais recente, para o aviso na tela. */
   wrongKey?: string;
+  /** Como se digita a sílaba do último erro. Fica na tela até a sílaba seguinte a ela fechar: some rápido demais se sair junto com o erro. */
+  correction?: Spellings & { key: string; open: boolean };
   wrongChoices: string[];
   /** Até que caractere a leitura foi mostrada, neste texto. */
   revealed: number;
@@ -212,11 +214,15 @@ export function roundReducer(round: Round, action: RoundAction): Round {
           misses: round.misses + 1,
           missed: [...round.missed, target],
           wrongKey: plainKey(action.key),
+          // Com a leitura escondida, a correção entregaria a resposta.
+          correction: recalled ? undefined : { key: plainKey(action.key), ...spellingsAt(now.typing, plainKey(action.key)), open: true },
           slips: recalled ? withSlip(round, wordAt(prompt, target), 1) : round.slips,
         };
       }
       const next = passed.reduce(conclude, now);
-      const typed = { ...next, typing: state, hits: next.hits + 1, wrongKey: undefined };
+      const { correction } = round;
+      const kept = !passed.length ? correction : correction?.open ? { ...correction, open: false } : undefined;
+      const typed = { ...next, typing: state, hits: next.hits + 1, wrongKey: undefined, correction: kept };
       return state.done ? finishPrompt(typed, action.at) : typed;
     }
   }

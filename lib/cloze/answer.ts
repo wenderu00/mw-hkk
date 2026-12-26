@@ -1,4 +1,5 @@
 import { romajiToKana } from "@/lib/typing/convert";
+import { toRomajiGuide } from "@/lib/typing/romaji";
 import { hasKanji, normalizeAnswer, toHiragana } from "@/lib/kana";
 import type { Token, Word } from "@/lib/data/types";
 
@@ -58,6 +59,26 @@ export function judge(input: string, token: Token, word?: Word): Verdict {
   const within = (accepted: string[]) => answers.some((answer) => accepted.includes(answer));
   if (within(acceptedAnswers(token, word))) return "certa";
   return word && within([word.k, word.r, ...(word.x ?? [])].flatMap(spellingsOf)) ? "forma" : "errada";
+}
+
+/** O som aproximado do romaji: sem letras dobradas, vogal longa nem as misturas comuns de grafia. */
+const roughly = (kana: string) =>
+  toRomajiGuide(kana)
+    .replace(/([aiueo])-/g, "$1$1")
+    .replace(/iy(?=[auo])/g, "y")
+    .replace(/(ch|sh|j)y/g, "$1")
+    .replace(/m(?=[bmp])/g, "n")
+    .replace(/(.)\1+/g, "$1");
+
+/**
+ * O romaji certo da lacuna, quando a resposta errada parece um tropeço de digitação: "chyo" em ちょ, "kinyoubi" em
+ * きんようび. Sem isso, a pessoa vê só um kana estranho e não sabe o que errou.
+ */
+export function typingSlip(input: string, token: Token): string | undefined {
+  const reading = readingOf(token);
+  const given = romajiToKana(input.trim(), true);
+  if (!reading || hasKanji(reading) || !given || hasKanji(given)) return undefined;
+  return roughly(given) === roughly(reading) ? toRomajiGuide(reading) : undefined;
 }
 
 /** Leitura da lacuna em kana, quando conhecida. */

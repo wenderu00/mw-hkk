@@ -21,6 +21,8 @@ import { cn } from "@/lib/utils";
 /** Encerra a rodada aberta quando outro treino toma o lugar dela. */
 export type TrainerHandle = { leave: () => void };
 
+const either = new Intl.ListFormat("pt-BR", { type: "disjunction" });
+
 export type TypingTrainerProps = {
   ref?: Ref<TrainerHandle>;
   prompts: TypingPrompt[];
@@ -183,6 +185,22 @@ export function TypingTrainer({ ref, prompts, settings, seconds, onFinish, onLea
         )}
       </PromptFrame>
 
+      <p aria-live="polite" className="min-h-6 text-center text-base text-danger-text">
+        {phase === "digitando" && round.correction ? (
+          <>
+            Tecla errada: <span className="font-mono">{round.correction.key}</span>. <span lang="ja">{round.correction.text}</span> se digita{" "}
+            <span className="font-mono">{either.format(round.correction.keys)}</span>
+            {round.correction.finish && (
+              <>
+                . Apague e digite de novo, ou complete com <span className="font-mono">{either.format(round.correction.finish)}</span>
+              </>
+            )}
+          </>
+        ) : (
+          round.wrongKey && `Tecla errada: ${round.wrongKey}`
+        )}
+      </p>
+
       {round.recall && (
         <div className="flex min-h-control items-center justify-center">
           {covered && phase === "digitando" && (
@@ -197,9 +215,6 @@ export function TypingTrainer({ ref, prompts, settings, seconds, onFinish, onLea
 
       {phase === "digitando" && <p className="hidden text-center text-sm text-ink-muted pointer-coarse:block">Toque no cartão para abrir o teclado.</p>}
       {settings.keyboard && <KeyboardMap next={guided && phase === "digitando" ? key : undefined} wrong={round.wrongKey} />}
-      <p aria-live="polite" className="sr-only">
-        {round.wrongKey ? `Tecla errada: ${round.wrongKey}` : ""}
-      </p>
     </section>
   );
 }

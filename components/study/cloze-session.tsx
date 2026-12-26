@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
 import { Kbd } from "@/components/ui/kbd";
 import { Progress } from "@/components/ui/progress";
-import { judge, readingOf } from "@/lib/cloze/answer";
+import { judge, readingOf, typingSlip } from "@/lib/cloze/answer";
 import { isFinished, runReducer, startRun, type Run } from "@/lib/cloze/run";
 import type { ClozeCard } from "@/lib/cloze/session";
 import { displayForm, shortGloss } from "@/lib/data/words";
@@ -121,6 +121,7 @@ export function ClozeSession({ cards, corpus, settings, answerMode, seconds, sou
   const reading = readingOf(token);
   const showFurigana = settings.furigana === "sempre" || (settings.furigana === "depois" && Boolean(answer));
   const done = run.results.length;
+  const slip = typed && answer && !answer.correct ? typingSlip(answer.given, token) : undefined;
 
   return (
     <section aria-label="Sessão de frases" className="mx-auto flex w-full max-w-3xl flex-col gap-6">
@@ -257,6 +258,11 @@ export function ClozeSession({ cards, corpus, settings, answerMode, seconds, sou
                   </>
                 )}
               </p>
+              {slip && (
+                <p className="text-base text-ink">
+                  <span lang="ja">{reading}</span> se digita <span className="font-mono">{slip}</span>
+                </p>
+              )}
               <p className="text-base text-ink-soft">
                 <span lang="ja" className="text-ink">
                   {displayForm(card.word)}

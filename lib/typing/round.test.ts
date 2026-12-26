@@ -18,6 +18,24 @@ function type(round: Round, keys: string, from: number, step = 100) {
 const only = (kana: string, keys: string, options = TYPED) => type(startRound([plain(kana)], options), keys, 0);
 
 describe("rodada de digitação", () => {
+  it("explica como se digita a sílaba errada, até a sílaba seguinte fechar", () => {
+    const at = (kana: string, keys: string) => only(kana, keys).correction;
+    expect(at("ちょか", "chy")).toMatchObject({ key: "y", text: "ちょ", keys: ["cho", "tyo", "cyo"] });
+    expect(at("ちょかさ", "chyo")).toMatchObject({ text: "ちょ" });
+    expect(at("ちょかさ", "chyok")).toMatchObject({ text: "ちょ" });
+    expect(at("ちょかさ", "chyoka")).toBeUndefined();
+    expect(at("きんよう", "kiny")).toMatchObject({ text: "ん", keys: ["nn", "n'", "xn"] });
+    expect(at("ちょ", "cho")).toBeUndefined();
+    expect(at("にょ", "niy")).toMatchObject({ text: "にょ", keys: ["nyo"], finish: ["xyo", "lyo"] });
+    expect(at("にょ", "nixa")).toMatchObject({ text: "ょ", keys: ["xyo", "lyo"] });
+    expect(at("こんにゃく", "konny")).toMatchObject({ text: "んにゃ", keys: ["nnnya"] });
+    expect(at("こんにちは", "konni")).toMatchObject({ text: "んに", keys: ["nnni"] });
+  });
+
+  it("não entrega a leitura escondida na correção", () => {
+    expect(type(startRound([park], RECALL), "x", 0).correction).toBeUndefined();
+  });
+
   it("passa pelos textos, conta sílabas e mede o tempo", () => {
     let round = startRound([plain("か"), plain("さ")], { recall: false });
     round = type(round, "ka", 1000);
