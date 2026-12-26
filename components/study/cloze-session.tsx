@@ -161,12 +161,12 @@ export function ClozeSession({ cards, corpus, settings, answerMode, seconds, sou
             </Badge>
           )}
           {run.combo >= 3 && <Badge tone="accent">{run.combo} seguidas</Badge>}
-          {/* Antes da resposta, a voz diria a palavra que falta. */}
+          {/* Antes da resposta, a voz diria a palavra que falta. Contra o relógio, a próxima frase a cortaria no meio. */}
           {answer &&
             (card.sentence.id === undefined ? (
-              <AudioButton kind="palavras" id={card.word.i} className="ms-auto" />
+              <AudioButton kind="palavras" id={card.word.i} autoPlay={!timed} className="ms-auto" />
             ) : (
-              <AudioButton kind="frases" id={card.sentence.id} className="ms-auto" />
+              <AudioButton kind="frases" id={card.sentence.id} autoPlay={!timed} className="ms-auto" />
             ))}
         </div>
 
